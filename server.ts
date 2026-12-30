@@ -10,6 +10,8 @@ import type {
   LabTest,
   LabTestsSummary,
   PaymentsReportPayload,
+  Purchase,
+  PurchasePaymentStatus,
   Sale,
   SalesReportPayload,
 } from './src/types/pharmacy.ts';
@@ -175,6 +177,7 @@ const SaleInputSchema = z.object({
 const PurchaseInputSchema = z.object({
   supplierId: z.string().trim().min(1).max(60),
   expectedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  paidAmount: z.coerce.number().finite().min(0).max(10000000).optional(),
   items: z
     .array(
       z.object({
@@ -972,10 +975,34 @@ async function startServer() {
     }
   });
 
+  const normalizePurchase = (p: Purchase): Purchase => {
+    const total = Number(p.totalCost) || 0;
+    const rawPaid =
+      typeof p.paidAmount === 'number' && Number.isFinite(p.paidAmount)
+        ? p.paidAmount
+        : p.status === 'Received'
+          ? total
+          : 0;
+    const paidAmount = Number(Math.min(total, Math.max(0, rawPaid)).toFixed(2));
+    const dueAmount = p.status === 'Cancelled' ? 0 : Number(Math.max(0, total - paidAmount).toFixed(2));
+    const paymentStatus: PurchasePaymentStatus =
+      dueAmount <= 0.005 ? 'Paid' : paidAmount > 0 ? 'Partial' : 'Unpaid';
+    return {
+      ...p,
+      paidAmount,
+      dueAmount,
+      paymentStatus,
+    };
+  };
+
   // Purchases
   app.get('/api/purchases', requireRoles('Super Admin', 'Pharmacist', 'Inventory Manager'), (_req, res) => {
     const db = getDb();
-    res.json([...db.purchases].sort((a, b) => b.orderedDate.localeCompare(a.orderedDate)));
+    res.json(
+      [...db.purchases]
+        .map(normalizePurchase)
+        .sort((a, b) => b.orderedDate.localeCompare(a.orderedDate)),
+    );
   });
 
   app.post('/api/purchases', requireRoles('Super Admin', 'Pharmacist', 'Inventory Manager'), async (req, res) => {
@@ -998,16 +1025,25 @@ async function startServer() {
         };
       });
       const totalCost = Number(items.reduce((sum, i) => sum + i.lineTotal, 0).toFixed(2));
+      const paidAmount = Number(Math.min(totalCost, Math.max(0, data.paidAmount ?? 0)).toFixed(2));
+      const dueAmount = Number(Math.max(0, totalCost - paidAmount).toFixed(2));
+      const paymentStatus: PurchasePaymentStatus =
+        dueAmount <= 0.005 ? 'Paid' : paidAmount > 0 ? 'Partial' : 'Unpaid';
+      const todayStr = new Date().toISOString().slice(0, 10);
       const maxNum = db.purchases.reduce((max, p) => Math.max(max, Number(p.orderNumber.replace(/\D/g, '')) || 0), 100);
-      const order = {
+      const order: Purchase = {
         id: makeId('pur'),
         orderNumber: `PUR-${String(maxNum + 1).padStart(5, '0')}`,
         supplierId: supplier.id,
         supplierName: supplier.name,
         items,
         totalCost,
-        status: 'Ordered' as const,
-        orderedDate: new Date().toISOString().slice(0, 10),
+        paidAmount,
+        dueAmount,
+        paymentStatus,
+        lastPaymentDate: paidAmount > 0 ? todayStr : undefined,
+        status: 'Ordered',
+        orderedDate: todayStr,
         expectedDate: data.expectedDate,
       };
       const suppliers = db.suppliers.map((s) =>
@@ -1027,14 +1063,14 @@ async function startServer() {
       res.status(404).json({ error: 'Purchase order not found' });
       return;
     }
-    const order = db.purchases[idx];
+    const order = normalizePurchase(db.purchases[idx]);
     if (order.status === 'Received') {
       res.json(order);
       return;
     }
-    const updatedOrder = {
+    const updatedOrder: Purchase = {
       ...order,
-      status: 'Received' as const,
+      status: 'Received',
       receivedDate: new Date().toISOString().slice(0, 10),
     };
     const nextPurchases = [...db.purchases];
@@ -1060,6 +1096,51 @@ async function startServer() {
 
     await persistDb({ ...db, purchases: nextPurchases, medicines: nextMeds, suppliers: nextSuppliers });
     res.json(updatedOrder);
+  });
+
+  app.patch('/api/purchases/:id/payment', requireRoles('Super Admin', 'Pharmacist', 'Inventory Manager'), async (req, res) => {
+    try {
+      const schema = z.object({
+        amount: z.coerce.number().finite().min(0).max(10000000).optional(),
+        markPaid: z.boolean().optional(),
+      });
+      const data = schema.parse(req.body);
+      const db = getDb();
+      const idx = db.purchases.findIndex((p) => p.id === req.params.id);
+      if (idx === -1) {
+        res.status(404).json({ error: 'Purchase order not found' });
+        return;
+      }
+      const order = normalizePurchase(db.purchases[idx]);
+      if (order.status === 'Cancelled') {
+        res.status(400).json({ error: 'Cannot record payment on a cancelled order.' });
+        return;
+      }
+      const currentPaid = order.paidAmount ?? 0;
+      const nextPaid = data.markPaid
+        ? order.totalCost
+        : Number(Math.min(order.totalCost, currentPaid + Math.max(0, data.amount ?? 0)).toFixed(2));
+      if (!data.markPaid && (data.amount ?? 0) <= 0) {
+        res.status(400).json({ error: 'Enter a payment amount greater than zero.' });
+        return;
+      }
+      const nextDue = Number(Math.max(0, order.totalCost - nextPaid).toFixed(2));
+      const nextStatus: PurchasePaymentStatus =
+        nextDue <= 0.005 ? 'Paid' : nextPaid > 0 ? 'Partial' : 'Unpaid';
+      const updated: Purchase = {
+        ...order,
+        paidAmount: nextPaid,
+        dueAmount: nextDue,
+        paymentStatus: nextStatus,
+        lastPaymentDate: new Date().toISOString().slice(0, 10),
+      };
+      const nextPurchases = [...db.purchases];
+      nextPurchases[idx] = updated;
+      await persistDb({ ...db, purchases: nextPurchases });
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ error: parseErrorMessage(err) });
+    }
   });
 
   // Customers CRUD

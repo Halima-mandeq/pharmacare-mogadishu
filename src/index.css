@@ -319,3 +319,32 @@ html.dark .recharts-tooltip-item {
   color: #E2E8F0 !important;
 }
 
+/* Printable lab result slip */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .printable-lab-slip,
+  .printable-lab-slip * {
+    visibility: visible !important;
+  }
+
+  .printable-lab-slip {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 32px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+}

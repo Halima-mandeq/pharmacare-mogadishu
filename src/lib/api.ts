@@ -119,10 +119,16 @@ export const api = {
   createPurchase: (payload: {
     supplierId: string;
     expectedDate: string;
+    paidAmount?: number;
     items: Array<{ medicineId: string; quantity: number; unitCost: number }>;
   }) => request<Purchase>('/api/purchases', { method: 'POST', body: JSON.stringify(payload) }),
   receivePurchase: (id: string) =>
     request<Purchase>(`/api/purchases/${encodeURIComponent(id)}/receive`, { method: 'PATCH' }),
+  recordPurchasePayment: (id: string, payload: { amount?: number; markPaid?: boolean }) =>
+    request<Purchase>(`/api/purchases/${encodeURIComponent(id)}/payment`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
 
   getCustomers: () => request<Customer[]>('/api/customers'),
   createCustomer: (payload: Omit<Customer, 'id' | 'patientId' | 'totalSpent' | 'visits' | 'lastVisit'>) =>

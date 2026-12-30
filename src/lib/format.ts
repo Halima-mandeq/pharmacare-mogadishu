@@ -48,18 +48,21 @@ export function getStatusTextClass(status: string): string {
     case 'Received':
     case 'Active':
     case 'Ready':
+    case 'Paid':
       return 'text-[#15803D] font-medium';
     case 'Collected':
       return 'text-[#2563EB] font-medium';
     case 'Low Stock':
     case 'Pending':
     case 'Ordered':
+    case 'Partial':
       return 'text-[#B45309] font-medium';
     case 'Out of Stock':
     case 'Expired':
     case 'Overdue':
     case 'Cancelled':
     case 'Inactive':
+    case 'Unpaid':
       return 'text-[#DC2626] font-medium';
     default:
       return 'text-slate-700 font-medium';

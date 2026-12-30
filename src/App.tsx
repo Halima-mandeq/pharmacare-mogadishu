@@ -386,6 +386,7 @@ export default function App() {
           labTests={labTests}
           summary={labSummary}
           customers={customers}
+          settings={settings}
           currencySymbol={settings.currencySymbol}
           canDelete={canDeleteLabTest(currentRole)}
           onDataChanged={() => loadAll(dashboardRange)}
@@ -415,6 +416,7 @@ export default function App() {
       {safeActivePage === 'customers' && (
         <CustomersView
           customers={customers}
+          sales={sales}
           currencySymbol={settings.currencySymbol}
           canEdit={canAddEditCustomer(currentRole)}
           canDelete={canDeleteCustomer(currentRole)}
@@ -424,8 +426,10 @@ export default function App() {
       {safeActivePage === 'suppliers' && (
         <SuppliersView
           suppliers={suppliers}
+          purchases={purchases}
           currencySymbol={settings.currencySymbol}
           canManage={canManageSuppliers(currentRole)}
+          canPay={canManagePurchases(currentRole)}
           onDataChanged={() => loadAll(dashboardRange)}
         />
       )}

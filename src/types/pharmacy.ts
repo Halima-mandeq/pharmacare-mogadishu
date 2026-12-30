@@ -94,6 +94,8 @@ export interface PurchaseItem {
   lineTotal: number;
 }
 
+export type PurchasePaymentStatus = 'Paid' | 'Partial' | 'Unpaid';
+
 export interface Purchase {
   id: string;
   orderNumber: string;
@@ -101,6 +103,10 @@ export interface Purchase {
   supplierName: string;
   items: PurchaseItem[];
   totalCost: number;
+  paidAmount?: number;
+  dueAmount?: number;
+  paymentStatus?: PurchasePaymentStatus;
+  lastPaymentDate?: string;
   status: 'Ordered' | 'Received' | 'Cancelled';
   orderedDate: string; // YYYY-MM-DD
   expectedDate: string; // YYYY-MM-DD

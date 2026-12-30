@@ -5,6 +5,7 @@ import {
   Download,
   FlaskConical,
   Plus,
+  Printer,
   Search,
   Trash2,
   X,
@@ -12,12 +13,13 @@ import {
 import { useMemo, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
 import { downloadCsv, formatCurrency, formatDateTime, getStatusTextClass } from '../lib/format';
-import type { Customer, LabTest, LabTestStatus, LabTestsSummary } from '../types/pharmacy';
+import type { Customer, LabTest, LabTestStatus, LabTestsSummary, PharmacySettings } from '../types/pharmacy';
 
 interface LabTestsViewProps {
   labTests: LabTest[];
   summary: LabTestsSummary;
   customers: Customer[];
+  settings: PharmacySettings;
   currencySymbol: string;
   canDelete: boolean;
   onDataChanged: () => Promise<void> | void;
@@ -51,6 +53,7 @@ export function LabTestsView({
   labTests,
   summary,
   customers,
+  settings,
   currencySymbol,
   canDelete,
   onDataChanged,
@@ -64,6 +67,7 @@ export function LabTestsView({
 
   const [createOpen, setCreateOpen] = useState(false);
   const [editingTest, setEditingTest] = useState<LabTest | null>(null);
+  const [printingTest, setPrintingTest] = useState<LabTest | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [formSaving, setFormSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -543,6 +547,15 @@ export function LabTestsView({
                               View / Edit
                             </button>
                           )}
+                          <button
+                            type="button"
+                            onClick={() => setPrintingTest(t)}
+                            title={`Print lab slip for ${t.testNumber}`}
+                            aria-label={`Print ${t.testNumber}`}
+                            className="p-1 text-slate-400 hover:text-[#2563EB] transition-colors"
+                          >
+                            <Printer className="w-3.5 h-3.5" />
+                          </button>
                           {canDelete && (
                             <button
                               type="button"
@@ -860,23 +873,190 @@ export function LabTestsView({
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-2">
+              <div className="pt-2 flex items-center justify-between gap-2">
                 <button
                   type="button"
-                  onClick={() => setEditingTest(null)}
-                  className="h-9 px-4 rounded-lg border border-[#E5EAF1] text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  onClick={() => {
+                    const current = editingTest;
+                    setEditingTest(null);
+                    setPrintingTest(current);
+                  }}
+                  className="h-9 px-3 rounded-lg border border-[#E5EAF1] text-xs font-medium text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5"
                 >
-                  Cancel
+                  <Printer className="w-3.5 h-3.5" />
+                  Print Slip
                 </button>
-                <button
-                  type="submit"
-                  disabled={formSaving}
-                  className="h-9 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold disabled:opacity-50"
-                >
-                  {formSaving ? 'Saving...' : 'Update Result'}
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingTest(null)}
+                    className="h-9 px-4 rounded-lg border border-[#E5EAF1] text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={formSaving}
+                    className="h-9 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold disabled:opacity-50"
+                  >
+                    {formSaving ? 'Saving...' : 'Update Result'}
+                  </button>
+                </div>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Printable Lab Result Slip Modal */}
+      {printingTest && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/50 print-hidden" onClick={() => setPrintingTest(null)} />
+          <div className="relative bg-white border border-[#E5EAF1] rounded-xl shadow-xl max-w-2xl w-full max-h-[92vh] overflow-y-auto">
+            {/* Modal toolbar (hidden when printing) */}
+            <div className="px-5 py-3.5 border-b border-[#E5EAF1] flex items-center justify-between print-hidden">
+              <div className="text-sm font-semibold text-slate-900">
+                Lab Result Slip · <span className="font-mono">{printingTest.testNumber}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="h-8 px-3.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print Slip
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintingTest(null)}
+                  className="p-1.5 rounded-md text-slate-400 hover:text-slate-700"
+                  aria-label="Close print preview"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Printable paper sheet */}
+            <div className="printable-lab-slip p-8 bg-white text-slate-900 space-y-6">
+              {/* Letterhead */}
+              <div className="flex items-start justify-between gap-4 border-b border-[#E5EAF1] pb-5">
+                <div>
+                  <h2 className="font-display text-xl font-bold tracking-tight text-slate-900">
+                    {settings.pharmacyName}
+                  </h2>
+                  <p className="text-xs text-slate-600 mt-1">{settings.address}</p>
+                  <p className="text-xs text-slate-600 mt-0.5 tabular-nums">
+                    {settings.phone} · {settings.email}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Laboratory Report
+                  </p>
+                  <p className="font-mono text-sm font-bold text-slate-900 mt-1 tabular-nums">
+                    {printingTest.testNumber}
+                  </p>
+                  <p className={`text-xs mt-1 ${getStatusTextClass(printingTest.status)}`}>
+                    {printingTest.status === 'Pending'
+                      ? 'Pending (Wali Ma Soo Bixin)'
+                      : printingTest.status === 'Ready'
+                        ? 'Ready (Diyaar)'
+                        : 'Collected (La Qaatay)'}
+                  </p>
+                </div>
+              </div>
+
+              {/* Patient & Test Metadata */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
+                <div className="space-y-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    Patient Information
+                  </p>
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-slate-900">{printingTest.patientName}</p>
+                    <p className="text-slate-600 tabular-nums">
+                      Patient ID: <span className="font-mono font-medium text-slate-900">{printingTest.patientId || 'Walk-in'}</span>
+                    </p>
+                    <p className="text-slate-600 tabular-nums">
+                      Phone: <span className="font-medium text-slate-900">{printingTest.phone || '—'}</span>
+                    </p>
+                  </div>
+                </div>
+                <div className="space-y-2 sm:text-right">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    Test Details
+                  </p>
+                  <div className="space-y-1">
+                    <p className="text-slate-600">
+                      Sample Date: <span className="font-medium text-slate-900 tabular-nums">{printingTest.sampleDate}</span>
+                    </p>
+                    <p className="text-slate-600">
+                      Recorded: <span className="font-medium text-slate-900 tabular-nums">{formatDateTime(printingTest.createdAt)}</span>
+                    </p>
+                    <p className="text-slate-600">
+                      Test Fee: <span className="font-semibold text-slate-900 tabular-nums">{formatCurrency(printingTest.fee, currencySymbol)}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Investigation & Result Box */}
+              <div className="border border-[#E5EAF1] rounded-lg overflow-hidden">
+                <div className="px-4 py-2.5 bg-[#FAFCFF] border-b border-[#E5EAF1] flex items-center justify-between text-xs font-semibold text-slate-700">
+                  <span>Investigation / Test Type</span>
+                  <span>Result</span>
+                </div>
+                <div className="p-4 space-y-3">
+                  <p className="text-sm font-semibold text-slate-900">{printingTest.testType}</p>
+                  <div className="border-t border-[#F1F5F9] pt-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                      Result Summary (Natiijada Baaritaanka)
+                    </p>
+                    {printingTest.resultSummary ? (
+                      <p className="text-sm font-medium text-slate-900 whitespace-pre-wrap leading-relaxed">
+                        {printingTest.resultSummary}
+                      </p>
+                    ) : (
+                      <p className="text-sm italic text-slate-500">
+                        Result pending — wali natiijadu ma soo bixin.
+                      </p>
+                    )}
+                  </div>
+                  {printingTest.notes && (
+                    <div className="border-t border-[#F1F5F9] pt-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                        Clinical Notes
+                      </p>
+                      <p className="text-xs text-slate-700 whitespace-pre-wrap">{printingTest.notes}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Signatures & Footer */}
+              <div className="pt-6 grid grid-cols-2 gap-8 text-xs">
+                <div>
+                  <div className="border-b border-slate-300 h-10 mb-1.5" />
+                  <p className="font-medium text-slate-900">{printingTest.recordedBy || 'Laboratory Staff'}</p>
+                  <p className="text-[11px] text-slate-500">Recorded / Verified By</p>
+                </div>
+                <div className="text-right">
+                  <div className="border-b border-slate-300 h-10 mb-1.5" />
+                  <p className="font-medium text-slate-900 tabular-nums">
+                    {printingTest.completedAt ? formatDateTime(printingTest.completedAt) : formatDateTime(new Date().toISOString())}
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    {printingTest.completedAt ? 'Result Completed At' : 'Printed At'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-t border-[#E5EAF1] pt-3 text-center text-[11px] text-slate-500">
+                {settings.receiptFooter}
+              </div>
+            </div>
           </div>
         </div>
       )}
