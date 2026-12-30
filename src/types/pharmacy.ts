@@ -322,10 +322,45 @@ export interface AuthSessionPayload {
   user: StaffUser;
 }
 
+export type LabTestStatus = 'Pending' | 'Ready' | 'Collected';
+
+export interface LabTest {
+  id: string;
+  testNumber: string;
+  customerId: string;
+  patientName: string;
+  patientId: string;
+  phone: string;
+  testType: string;
+  sampleDate: string; // YYYY-MM-DD
+  createdAt: string; // ISO
+  status: LabTestStatus;
+  resultSummary: string;
+  notes: string;
+  fee: number;
+  recordedBy: string;
+  completedAt?: string;
+}
+
+export interface LabTestsSummary {
+  totalToday: number;
+  pendingToday: number;
+  readyToday: number;
+  collectedToday: number;
+  allPending: number;
+  allReady: number;
+}
+
+export interface LabTestsResponsePayload {
+  items: LabTest[];
+  summary: LabTestsSummary;
+}
+
 export type ActivePage =
   | 'dashboard'
   | 'pos'
   | 'sales'
+  | 'lab-tests'
   | 'inventory'
   | 'purchases'
   | 'customers'

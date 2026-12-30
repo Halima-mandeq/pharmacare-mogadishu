@@ -7,6 +7,7 @@ import {
   canAddEditCustomer,
   canDeleteCustomer,
   canDeleteInventory,
+  canDeleteLabTest,
   canEditInventory,
   canManagePurchases,
   canManageSuppliers,
@@ -23,6 +24,8 @@ import type {
   AuthStatusPayload,
   Customer,
   DashboardPayload,
+  LabTest,
+  LabTestsSummary,
   Medicine,
   PharmacySettings,
   Purchase,
@@ -35,6 +38,7 @@ import { AuthView } from './views/AuthView';
 import { CustomersView } from './views/CustomersView';
 import { DashboardView } from './views/DashboardView';
 import { InventoryView } from './views/InventoryView';
+import { LabTestsView } from './views/LabTestsView';
 import { PointOfSaleView } from './views/PointOfSaleView';
 import { PurchasesView } from './views/PurchasesView';
 import { ReportsView } from './views/ReportsView';
@@ -72,6 +76,15 @@ export default function App() {
   const [sales, setSales] = useState<Sale[]>([]);
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [queue, setQueue] = useState<QueueOrder[]>([]);
+  const [labTests, setLabTests] = useState<LabTest[]>([]);
+  const [labSummary, setLabSummary] = useState<LabTestsSummary>({
+    totalToday: 0,
+    pendingToday: 0,
+    readyToday: 0,
+    collectedToday: 0,
+    allPending: 0,
+    allReady: 0,
+  });
   const [users, setUsers] = useState<StaffUser[]>([]);
   const [settings, setSettings] = useState<PharmacySettings>(DEFAULT_SETTINGS);
   const [databaseMode, setDatabaseMode] = useState<'mongodb' | 'local-store'>('local-store');
@@ -118,7 +131,7 @@ export default function App() {
       if (!authenticatedUser) return;
       const role = authenticatedUser.role;
       try {
-        const [dashRes, medRes, cusRes, supRes, saleRes, purRes, qRes, usrRes, setRes] =
+        const [dashRes, medRes, cusRes, supRes, saleRes, purRes, qRes, labRes, usrRes, setRes] =
           await Promise.all([
             canViewDashboard(role) ? api.getDashboard(range) : Promise.resolve(null),
             api.getMedicines(),
@@ -127,6 +140,19 @@ export default function App() {
             canAccessPage(role, 'sales') ? api.getSales() : Promise.resolve([]),
             canAccessPage(role, 'purchases') ? api.getPurchases() : Promise.resolve([]),
             canAccessPage(role, 'pos') ? api.getQueue() : Promise.resolve([]),
+            canAccessPage(role, 'lab-tests')
+              ? api.getLabTests({ date: 'all' })
+              : Promise.resolve({
+                  items: [],
+                  summary: {
+                    totalToday: 0,
+                    pendingToday: 0,
+                    readyToday: 0,
+                    collectedToday: 0,
+                    allPending: 0,
+                    allReady: 0,
+                  },
+                }),
             canManageUsers(role) ? api.getUsers() : Promise.resolve([authenticatedUser]),
             api.getSettings(),
           ]);
@@ -137,6 +163,8 @@ export default function App() {
         setSales(saleRes);
         setPurchases(purRes);
         setQueue(qRes);
+        setLabTests(labRes.items);
+        setLabSummary(labRes.summary);
         setUsers(usrRes);
         setSettings({
           pharmacyName: setRes.pharmacyName,
@@ -350,6 +378,16 @@ export default function App() {
           sales={sales}
           currencySymbol={settings.currencySymbol}
           onNavigate={setActivePage}
+          onDataChanged={() => loadAll(dashboardRange)}
+        />
+      )}
+      {safeActivePage === 'lab-tests' && (
+        <LabTestsView
+          labTests={labTests}
+          summary={labSummary}
+          customers={customers}
+          currencySymbol={settings.currencySymbol}
+          canDelete={canDeleteLabTest(currentRole)}
           onDataChanged={() => loadAll(dashboardRange)}
         />
       )}

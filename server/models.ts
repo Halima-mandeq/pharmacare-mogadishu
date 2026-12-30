@@ -192,11 +192,33 @@ const SettingsSchema = new Schema(
   { versionKey: false },
 );
 
+const LabTestSchema = new Schema(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    testNumber: { type: String, required: true, unique: true },
+    customerId: { type: String, default: '' },
+    patientName: { type: String, required: true },
+    patientId: { type: String, default: '' },
+    phone: { type: String, default: '' },
+    testType: { type: String, required: true },
+    sampleDate: { type: String, required: true, index: true },
+    createdAt: { type: String, required: true },
+    status: { type: String, enum: ['Pending', 'Ready', 'Collected'], default: 'Pending' },
+    resultSummary: { type: String, default: '' },
+    notes: { type: String, default: '' },
+    fee: { type: Number, default: 0, min: 0 },
+    recordedBy: { type: String, default: '' },
+    completedAt: { type: String },
+  },
+  { versionKey: false },
+);
+
 export const MedicineModel = mongoose.models.Medicine || mongoose.model('Medicine', MedicineSchema);
 export const CustomerModel = mongoose.models.Customer || mongoose.model('Customer', CustomerSchema);
 export const SupplierModel = mongoose.models.Supplier || mongoose.model('Supplier', SupplierSchema);
 export const SaleModel = mongoose.models.Sale || mongoose.model('Sale', SaleSchema);
 export const PurchaseModel = mongoose.models.Purchase || mongoose.model('Purchase', PurchaseSchema);
 export const QueueOrderModel = mongoose.models.QueueOrder || mongoose.model('QueueOrder', QueueOrderSchema);
+export const LabTestModel = mongoose.models.LabTest || mongoose.model('LabTest', LabTestSchema);
 export const StaffUserModel = mongoose.models.StaffUser || mongoose.model('StaffUser', StaffUserSchema);
 export const SettingsModel = mongoose.models.Settings || mongoose.model('Settings', SettingsSchema);

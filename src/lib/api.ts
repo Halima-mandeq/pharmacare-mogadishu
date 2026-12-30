@@ -4,6 +4,10 @@ import type {
   Customer,
   DashboardPayload,
   ExpiryAuditReportPayload,
+  LabTest,
+  LabTestStatus,
+  LabTestsResponsePayload,
+  LabTestsSummary,
   Medicine,
   PaymentsReportPayload,
   PharmacySettings,
@@ -127,6 +131,48 @@ export const api = {
     request<Customer>(`/api/customers/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteCustomer: (id: string) =>
     request<{ deleted: boolean }>(`/api/customers/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  getLabTests: (params?: { date?: string; status?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.date) qs.set('date', params.date);
+    if (params?.status) qs.set('status', params.status);
+    const suffix = qs.toString();
+    return request<LabTestsResponsePayload>(`/api/lab-tests${suffix ? `?${suffix}` : ''}`);
+  },
+  createLabTest: (payload: {
+    customerId?: string;
+    patientName: string;
+    phone?: string;
+    testType: string;
+    sampleDate?: string;
+    status?: LabTestStatus;
+    resultSummary?: string;
+    notes?: string;
+    fee?: number;
+  }) =>
+    request<{ item: LabTest; summary: LabTestsSummary }>('/api/lab-tests', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateLabTest: (
+    id: string,
+    payload: Partial<{
+      status: LabTestStatus;
+      testType: string;
+      resultSummary: string;
+      notes: string;
+      fee: number;
+      phone: string;
+    }>,
+  ) =>
+    request<{ item: LabTest; summary: LabTestsSummary }>(`/api/lab-tests/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+  deleteLabTest: (id: string) =>
+    request<{ deleted: boolean; summary: LabTestsSummary }>(`/api/lab-tests/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
 
   getSuppliers: () => request<Supplier[]>('/api/suppliers'),
   createSupplier: (payload: Omit<Supplier, 'id' | 'activeOrders' | 'totalPurchased'>) =>

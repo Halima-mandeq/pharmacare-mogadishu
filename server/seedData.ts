@@ -1,5 +1,6 @@
 import type {
   Customer,
+  LabTest,
   Medicine,
   PharmacySettings,
   Purchase,
@@ -20,6 +21,7 @@ export interface PharmacyDatabase {
   sales: Sale[];
   purchases: Purchase[];
   queue: QueueOrder[];
+  labTests: LabTest[];
   users: StoredStaffUser[];
   settings: PharmacySettings;
 }
@@ -842,6 +844,129 @@ export function createSeedDatabase(): PharmacyDatabase {
     },
   ];
 
+  const todayStr = toDateStr(now);
+  const yesterdayStr = toDateStr(addDays(now, -1));
+  const todayAt = (hoursAgo: number) => new Date(now.getTime() - hoursAgo * 60 * 60 * 1000).toISOString();
+
+  const labTests: LabTest[] = [
+    {
+      id: 'lab-1',
+      testNumber: 'LAB-01007',
+      customerId: 'cus-1',
+      patientName: 'Faysal Xuseen Maxamed',
+      patientId: 'PID-5555',
+      phone: '+252 61 520 5555',
+      testType: 'Malaria RDT',
+      sampleDate: todayStr,
+      createdAt: todayAt(0.5),
+      status: 'Pending',
+      resultSummary: '',
+      notes: 'Qandho socota 2 maalmood.',
+      fee: 5,
+      recordedBy: 'Cabdirashiid Nuur Cilmi',
+    },
+    {
+      id: 'lab-2',
+      testNumber: 'LAB-01006',
+      customerId: 'cus-2',
+      patientName: 'Aamir Axmed Jaamac',
+      patientId: 'PID-5556',
+      phone: '+252 61 531 8821',
+      testType: 'Blood Sugar (Glucose)',
+      sampleDate: todayStr,
+      createdAt: todayAt(1.5),
+      status: 'Ready',
+      resultSummary: 'Fasting glucose: 108 mg/dL (Normal)',
+      notes: 'Subax hore laga qaaday.',
+      fee: 4,
+      recordedBy: 'Dr. Xaliimo Warsame',
+      completedAt: todayAt(1),
+    },
+    {
+      id: 'lab-3',
+      testNumber: 'LAB-01005',
+      customerId: '',
+      patientName: 'Nasra Cabdullaahi Cali',
+      patientId: '',
+      phone: '+252 61 774 3012',
+      testType: 'Typhoid (Widal)',
+      sampleDate: todayStr,
+      createdAt: todayAt(2.5),
+      status: 'Pending',
+      resultSummary: '',
+      notes: 'Madax xanuun iyo tabar daro.',
+      fee: 6,
+      recordedBy: 'Layla Maxamuud Shire',
+    },
+    {
+      id: 'lab-4',
+      testNumber: 'LAB-01004',
+      customerId: 'cus-3',
+      patientName: 'Hodan Cabdi Geedi',
+      patientId: 'PID-5557',
+      phone: '+252 61 540 9912',
+      testType: 'CBC (Complete Blood Count)',
+      sampleDate: todayStr,
+      createdAt: todayAt(3.5),
+      status: 'Ready',
+      resultSummary: 'Hb: 12.8 g/dL · WBC: 7.4 (Normal)',
+      notes: 'Natiijadu way diyaar tahay, wac bukaanka.',
+      fee: 10,
+      recordedBy: 'Cabdirashiid Nuur Cilmi',
+      completedAt: todayAt(2),
+    },
+    {
+      id: 'lab-5',
+      testNumber: 'LAB-01003',
+      customerId: '',
+      patientName: 'Bashiir Yuusuf Xasan',
+      patientId: '',
+      phone: '+252 61 588 4410',
+      testType: 'Urinalysis',
+      sampleDate: todayStr,
+      createdAt: todayAt(5),
+      status: 'Collected',
+      resultSummary: 'Negative — Clear',
+      notes: 'Bukaanku warqadda natiijada ayuu qaatay.',
+      fee: 5,
+      recordedBy: 'Cabdirashiid Nuur Cilmi',
+      completedAt: todayAt(4),
+    },
+    {
+      id: 'lab-6',
+      testNumber: 'LAB-01002',
+      customerId: '',
+      patientName: 'Fartuun Ismaaciil Faarax',
+      patientId: '',
+      phone: '+252 61 602 1844',
+      testType: 'H. Pylori',
+      sampleDate: yesterdayStr,
+      createdAt: addDays(now, -1).toISOString(),
+      status: 'Pending',
+      resultSummary: '',
+      notes: 'Wali sugaya jawaabta sheybaarka.',
+      fee: 8,
+      recordedBy: 'Cabdirashiid Nuur Cilmi',
+    },
+    {
+      id: 'lab-7',
+      testNumber: 'LAB-01001',
+      customerId: 'cus-4',
+      patientName: 'Cali Maxamed Warsame',
+      patientId: 'PID-5558',
+      phone: '+252 61 555 2190',
+      testType: 'Blood Pressure Check',
+      sampleDate: yesterdayStr,
+      createdAt: addDays(now, -1).toISOString(),
+      status: 'Collected',
+      resultSummary: '125/80 mmHg (Stable)',
+      notes: 'La siiyay la-talin caafimaad.',
+      fee: 3,
+      recordedBy: 'Dr. Xaliimo Warsame',
+      completedAt: addDays(now, -1).toISOString(),
+    },
+  ];
+
   const settings: PharmacySettings = {
     pharmacyName: 'PharmaCare Mogadishu',
     address: 'Wadada Maka Al-Mukarama, Hodan, Muqdisho, Soomaaliya',
@@ -862,6 +987,7 @@ export function createSeedDatabase(): PharmacyDatabase {
     sales,
     purchases,
     queue,
+    labTests,
     users,
     settings,
   };

@@ -47,7 +47,10 @@ export function getStatusTextClass(status: string): string {
     case 'In Stock':
     case 'Received':
     case 'Active':
+    case 'Ready':
       return 'text-[#15803D] font-medium';
+    case 'Collected':
+      return 'text-[#2563EB] font-medium';
     case 'Low Stock':
     case 'Pending':
     case 'Ordered':

@@ -5,6 +5,7 @@ import path from 'path';
 import type { Medicine, PharmacySettings, StockStatus } from '../src/types/pharmacy.ts';
 import {
   CustomerModel,
+  LabTestModel,
   MedicineModel,
   PurchaseModel,
   QueueOrderModel,
@@ -94,19 +95,21 @@ async function seedMongoIfEmpty(seed: PharmacyDatabase): Promise<void> {
     SaleModel.insertMany(seed.sales),
     PurchaseModel.insertMany(seed.purchases),
     QueueOrderModel.insertMany(seed.queue),
+    LabTestModel.insertMany(seed.labTests),
     StaffUserModel.insertMany(seed.users),
     SettingsModel.updateOne({ key: 'default' }, { $set: { key: 'default', ...seed.settings } }, { upsert: true }),
   ]);
 }
 
 async function loadFromMongo(): Promise<PharmacyDatabase> {
-  const [medicines, customers, suppliers, sales, purchases, queue, users, settingsDoc] = await Promise.all([
+  const [medicines, customers, suppliers, sales, purchases, queue, labTests, users, settingsDoc] = await Promise.all([
     MedicineModel.find().lean(),
     CustomerModel.find().lean(),
     SupplierModel.find().lean(),
     SaleModel.find().lean(),
     PurchaseModel.find().lean(),
     QueueOrderModel.find().lean(),
+    LabTestModel.find().lean(),
     StaffUserModel.find().lean(),
     SettingsModel.findOne({ key: 'default' }).lean(),
   ]);
@@ -123,6 +126,7 @@ async function loadFromMongo(): Promise<PharmacyDatabase> {
     sales: sales.map((d) => stripMongoInternal(d as Record<string, unknown>) as unknown as PharmacyDatabase['sales'][number]),
     purchases: purchases.map((d) => stripMongoInternal(d as Record<string, unknown>) as unknown as PharmacyDatabase['purchases'][number]),
     queue: queue.map((d) => stripMongoInternal(d as Record<string, unknown>) as unknown as PharmacyDatabase['queue'][number]),
+    labTests: labTests.map((d) => stripMongoInternal(d as Record<string, unknown>) as unknown as PharmacyDatabase['labTests'][number]),
     users: users.map((d) => stripMongoInternal(d as Record<string, unknown>) as unknown as StoredStaffUser),
     settings,
   };
@@ -149,6 +153,7 @@ function loadFromFile(): PharmacyDatabase {
       sales: Array.isArray(parsed.sales) ? parsed.sales : seed.sales,
       purchases: Array.isArray(parsed.purchases) ? parsed.purchases : seed.purchases,
       queue: Array.isArray(parsed.queue) ? parsed.queue : seed.queue,
+      labTests: Array.isArray(parsed.labTests) ? parsed.labTests : seed.labTests,
       users: Array.isArray(parsed.users) ? parsed.users : seed.users,
       settings: parsed.settings ? { ...seed.settings, ...parsed.settings } : seed.settings,
     };
@@ -204,6 +209,7 @@ export function persistDb(next: PharmacyDatabase): Promise<void> {
         syncCollection(SaleModel, next.sales),
         syncCollection(PurchaseModel, next.purchases),
         syncCollection(QueueOrderModel, next.queue),
+        syncCollection(LabTestModel, next.labTests),
         syncCollection(StaffUserModel, next.users),
         SettingsModel.updateOne(
           { key: 'default' },

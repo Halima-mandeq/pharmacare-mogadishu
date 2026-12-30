@@ -7,6 +7,8 @@ import { z } from 'zod';
 import type {
   DashboardPayload,
   ExpiryAuditReportPayload,
+  LabTest,
+  LabTestsSummary,
   PaymentsReportPayload,
   Sale,
   SalesReportPayload,
@@ -243,6 +245,30 @@ const SettingsInputSchema = z.object({
   expiryWarningDays: z.coerce.number().int().min(7).max(730),
   counters: z.array(z.string().trim().min(1).max(80)).min(1),
   receiptFooter: z.string().trim().max(240),
+});
+
+const LabTestCreateSchema = z.object({
+  customerId: z.string().trim().max(80).optional().default(''),
+  patientName: z.string().trim().min(1).max(120),
+  phone: z.string().trim().max(60).optional().default(''),
+  testType: z.string().trim().min(1).max(120),
+  sampleDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  status: z.enum(['Pending', 'Ready', 'Collected']).optional().default('Pending'),
+  resultSummary: z.string().trim().max(500).optional().default(''),
+  notes: z.string().trim().max(500).optional().default(''),
+  fee: z.coerce.number().finite().min(0).max(10000).optional().default(0),
+});
+
+const LabTestPatchSchema = z.object({
+  status: z.enum(['Pending', 'Ready', 'Collected']).optional(),
+  testType: z.string().trim().min(1).max(120).optional(),
+  resultSummary: z.string().trim().max(500).optional(),
+  notes: z.string().trim().max(500).optional(),
+  fee: z.coerce.number().finite().min(0).max(10000).optional(),
+  phone: z.string().trim().max(60).optional(),
 });
 
 function formatShortDate(isoOrDate: string): string {
@@ -1084,6 +1110,135 @@ async function startServer() {
     const db = getDb();
     await persistDb({ ...db, customers: db.customers.filter((c) => c.id !== req.params.id) });
     res.json({ deleted: true });
+  });
+
+  // Lab Tests (Baaritaanno) CRUD & Today Summary
+  const buildLabTestsSummary = (allTests: LabTest[]): LabTestsSummary => {
+    const today = new Date().toISOString().slice(0, 10);
+    const todayTests = allTests.filter((t) => t.sampleDate === today);
+    return {
+      totalToday: todayTests.length,
+      pendingToday: todayTests.filter((t) => t.status === 'Pending').length,
+      readyToday: todayTests.filter((t) => t.status === 'Ready').length,
+      collectedToday: todayTests.filter((t) => t.status === 'Collected').length,
+      allPending: allTests.filter((t) => t.status === 'Pending').length,
+      allReady: allTests.filter((t) => t.status === 'Ready').length,
+    };
+  };
+
+  app.get('/api/lab-tests', requireRoles('Super Admin', 'Pharmacist', 'Cashier'), (req, res) => {
+    const db = getDb();
+    const allTests = [...(db.labTests ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : '';
+    const statusParam = typeof req.query.status === 'string' ? req.query.status.trim() : '';
+
+    let items = allTests;
+    if (dateParam && dateParam !== 'all') {
+      items = items.filter((t) => t.sampleDate === dateParam);
+    }
+    if (statusParam === 'Pending' || statusParam === 'Ready' || statusParam === 'Collected') {
+      items = items.filter((t) => t.status === statusParam);
+    }
+
+    res.json({
+      items,
+      summary: buildLabTestsSummary(allTests),
+    });
+  });
+
+  app.post('/api/lab-tests', requireRoles('Super Admin', 'Pharmacist', 'Cashier'), async (req, res) => {
+    try {
+      const data = LabTestCreateSchema.parse(req.body);
+      const db = getDb();
+      const existing = db.labTests ?? [];
+      const userId = (req as Request & { userId?: string }).userId;
+      const actor = db.users.find((u) => u.id === userId);
+      const linkedCustomer = data.customerId ? db.customers.find((c) => c.id === data.customerId) : undefined;
+
+      const maxNum = existing.reduce(
+        (max, t) => Math.max(max, Number(t.testNumber.replace(/\D/g, '')) || 1000),
+        1000,
+      );
+      const nowIso = new Date().toISOString();
+      const sampleDate = data.sampleDate || nowIso.slice(0, 10);
+
+      const newTest: LabTest = {
+        id: makeId('lab'),
+        testNumber: `LAB-${String(maxNum + 1).padStart(5, '0')}`,
+        customerId: linkedCustomer?.id ?? '',
+        patientName: linkedCustomer ? linkedCustomer.name : data.patientName,
+        patientId: linkedCustomer?.patientId ?? '',
+        phone: data.phone || linkedCustomer?.phone || '',
+        testType: data.testType,
+        sampleDate,
+        createdAt: nowIso,
+        status: data.status,
+        resultSummary: data.resultSummary,
+        notes: data.notes,
+        fee: Number(data.fee.toFixed(2)),
+        recordedBy: actor?.name ?? 'Staff',
+        completedAt: data.status === 'Ready' || data.status === 'Collected' ? nowIso : undefined,
+      };
+
+      const nextTests = [newTest, ...existing];
+      await persistDb({ ...db, labTests: nextTests });
+      res.status(201).json({
+        item: newTest,
+        summary: buildLabTestsSummary(nextTests),
+      });
+    } catch (err) {
+      res.status(400).json({ error: parseErrorMessage(err) });
+    }
+  });
+
+  app.patch('/api/lab-tests/:id', requireRoles('Super Admin', 'Pharmacist', 'Cashier'), async (req, res) => {
+    try {
+      const patch = LabTestPatchSchema.parse(req.body);
+      const db = getDb();
+      const existing = db.labTests ?? [];
+      const idx = existing.findIndex((t) => t.id === req.params.id);
+      if (idx === -1) {
+        res.status(404).json({ error: 'Lab test record not found' });
+        return;
+      }
+      const prev = existing[idx];
+      const nextStatus = patch.status ?? prev.status;
+      let completedAt = prev.completedAt;
+      if (nextStatus === 'Pending') {
+        completedAt = undefined;
+      } else if ((nextStatus === 'Ready' || nextStatus === 'Collected') && !completedAt) {
+        completedAt = new Date().toISOString();
+      }
+      const updated: LabTest = {
+        ...prev,
+        ...patch,
+        status: nextStatus,
+        fee: patch.fee !== undefined ? Number(patch.fee.toFixed(2)) : prev.fee,
+        completedAt,
+      };
+      const nextTests = [...existing];
+      nextTests[idx] = updated;
+      await persistDb({ ...db, labTests: nextTests });
+      res.json({
+        item: updated,
+        summary: buildLabTestsSummary(nextTests),
+      });
+    } catch (err) {
+      res.status(400).json({ error: parseErrorMessage(err) });
+    }
+  });
+
+  app.delete('/api/lab-tests/:id', requireRoles('Super Admin', 'Pharmacist'), async (req, res) => {
+    const db = getDb();
+    const existing = db.labTests ?? [];
+    const idx = existing.findIndex((t) => t.id === req.params.id);
+    if (idx === -1) {
+      res.status(404).json({ error: 'Lab test record not found' });
+      return;
+    }
+    const nextTests = existing.filter((t) => t.id !== req.params.id);
+    await persistDb({ ...db, labTests: nextTests });
+    res.json({ deleted: true, summary: buildLabTestsSummary(nextTests) });
   });
 
   // Suppliers CRUD

@@ -27,6 +27,7 @@ export const ROLE_PAGES: Record<UserRole, ActivePage[]> = {
     'dashboard',
     'pos',
     'sales',
+    'lab-tests',
     'inventory',
     'purchases',
     'customers',
@@ -41,6 +42,7 @@ export const ROLE_PAGES: Record<UserRole, ActivePage[]> = {
     'dashboard',
     'pos',
     'sales',
+    'lab-tests',
     'inventory',
     'purchases',
     'customers',
@@ -48,7 +50,7 @@ export const ROLE_PAGES: Record<UserRole, ActivePage[]> = {
     'reports-sales',
     'reports-expiry',
   ],
-  Cashier: ['pos', 'sales', 'inventory', 'customers'],
+  Cashier: ['pos', 'sales', 'lab-tests', 'inventory', 'customers'],
   'Inventory Manager': ['dashboard', 'inventory', 'purchases', 'suppliers', 'reports-sales', 'reports-expiry'],
 };
 
@@ -101,6 +103,10 @@ export function canViewExpiryReport(role?: UserRole | null): boolean {
   return role === 'Super Admin' || role === 'Pharmacist' || role === 'Inventory Manager';
 }
 
+export function canDeleteLabTest(role?: UserRole | null): boolean {
+  return role === 'Super Admin' || role === 'Pharmacist';
+}
+
 export function canManageUsers(role?: UserRole | null): boolean {
   return role === 'Super Admin';
 }
@@ -119,6 +125,7 @@ export const ROLE_PERMISSION_MATRIX: Array<{
   { area: 'Dashboard & KPIs', admin: 'Full', pharmacist: 'View', cashier: 'No access', inventoryManager: 'View' },
   { area: 'Point of Sale (POS)', admin: 'Full', pharmacist: 'Full', cashier: 'Full', inventoryManager: 'No access' },
   { area: 'Sales & Invoices', admin: 'Full', pharmacist: 'Full', cashier: 'View & Collect', inventoryManager: 'No access' },
+  { area: 'Lab Tests (Baaritaanno)', admin: 'Full', pharmacist: 'Full', cashier: 'Add / Update', inventoryManager: 'No access' },
   { area: 'Inventory & Stock', admin: 'Add / Edit / Delete', pharmacist: 'Add / Edit', cashier: 'View only', inventoryManager: 'Add / Edit / Delete' },
   { area: 'Purchase Orders', admin: 'Create / Receive', pharmacist: 'Create / Receive', cashier: 'No access', inventoryManager: 'Create / Receive' },
   { area: 'Customers Directory', admin: 'Add / Edit / Delete', pharmacist: 'Add / Edit', cashier: 'Add / Edit', inventoryManager: 'No access' },
