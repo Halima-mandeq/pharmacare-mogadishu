@@ -34,15 +34,6 @@ Passwords are stored hashed (`scrypt`) and are never hardcoded. Configure or res
 | **Cashier** | User | `layla@pharmacare.so` | POS, Sales, Inventory (View only), Customers (Add/Edit) |
 | **Inventory Manager** | User | `daahir@pharmacare.so` | Dashboard, Inventory (Full), Purchases, Suppliers, Sales & Expiry Reports |
 
-## Environment Variables
-
-Copy `.env.example` and configure as needed:
-
-```env
-MONGODB_URI=       # Optional: MongoDB connection string (falls back to ./data/pharmacare.json if unset)
-SESSION_SECRET=    # Optional: Secret for signing session tokens (defaults to in-memory CSPRNG)
-```
-
 ## Scripts
 
 ```bash
