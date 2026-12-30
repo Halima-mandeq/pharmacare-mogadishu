@@ -1,0 +1,1911 @@
+{
+  "medicines": [
+    {
+      "id": "med-1",
+      "name": "Paracetamol",
+      "genericName": "Acetaminophen",
+      "dosage": "500mg",
+      "category": "Analgesics",
+      "productType": "Medicine",
+      "batchNumber": "PAR-402A",
+      "rackLocation": "A1S02",
+      "price": 5.5,
+      "costPrice": 2.6,
+      "stock": 461,
+      "reorderLevel": 60,
+      "expiryDate": "2027-08-27",
+      "supplierId": "sup-1",
+      "supplierName": "Banadir Med Supply",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-6",
+        "med-15"
+      ],
+      "accentTone": "blue",
+      "updatedAt": "2026-12-30T11:35:59.913Z"
+    },
+    {
+      "id": "med-2",
+      "name": "Amoxicillin",
+      "genericName": "Amoxicillin Trihydrate",
+      "dosage": "250mg",
+      "category": "Antibiotics",
+      "productType": "Medicine",
+      "batchNumber": "AMX-123B",
+      "rackLocation": "B2S01",
+      "price": 12,
+      "costPrice": 6.2,
+      "stock": 318,
+      "reorderLevel": 45,
+      "expiryDate": "2027-01-13",
+      "supplierId": "sup-2",
+      "supplierName": "Horn Africa Pharma",
+      "form": "Capsule",
+      "alternativeIds": [
+        "med-5"
+      ],
+      "accentTone": "emerald",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-3",
+      "name": "Cetirizine",
+      "genericName": "Cetirizine HCl",
+      "dosage": "10mg",
+      "category": "Antihistamines",
+      "productType": "Medicine",
+      "batchNumber": "CET-456C",
+      "rackLocation": "C1S04",
+      "price": 8.5,
+      "costPrice": 3.9,
+      "stock": 22,
+      "reorderLevel": 40,
+      "expiryDate": "2027-02-04",
+      "supplierId": "sup-1",
+      "supplierName": "Banadir Med Supply",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-14"
+      ],
+      "accentTone": "amber",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-4",
+      "name": "Omeprazole",
+      "genericName": "Omeprazole Magnesium",
+      "dosage": "20mg",
+      "category": "Gastrointestinal",
+      "productType": "Medicine",
+      "batchNumber": "OME-789D",
+      "rackLocation": "D2S03",
+      "price": 11,
+      "costPrice": 5.1,
+      "stock": 380,
+      "reorderLevel": 50,
+      "expiryDate": "2027-03-01",
+      "supplierId": "sup-3",
+      "supplierName": "Puntland Health Dist.",
+      "form": "Capsule",
+      "alternativeIds": [
+        "med-11"
+      ],
+      "accentTone": "blue",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-5",
+      "name": "Azithromycin",
+      "genericName": "Azithromycin Dihydrate",
+      "dosage": "500mg",
+      "category": "Antibiotics",
+      "productType": "Medicine",
+      "batchNumber": "AZI-321E",
+      "rackLocation": "B3S02",
+      "price": 18,
+      "costPrice": 9.4,
+      "stock": 19,
+      "reorderLevel": 35,
+      "expiryDate": "2027-03-16",
+      "supplierId": "sup-2",
+      "supplierName": "Horn Africa Pharma",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-2"
+      ],
+      "accentTone": "emerald",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-6",
+      "name": "Ibuprofen",
+      "genericName": "Ibuprofen",
+      "dosage": "400mg",
+      "category": "Analgesics",
+      "productType": "Medicine",
+      "batchNumber": "IBU-114F",
+      "rackLocation": "A2S01",
+      "price": 6.5,
+      "costPrice": 3.1,
+      "stock": 0,
+      "reorderLevel": 50,
+      "expiryDate": "2027-11-15",
+      "supplierId": "sup-1",
+      "supplierName": "Banadir Med Supply",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-1",
+        "med-15"
+      ],
+      "accentTone": "rose",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-7",
+      "name": "Gavisol Liquid",
+      "genericName": "Sodium Alginate Suspension",
+      "dosage": "200ml",
+      "category": "Gastrointestinal",
+      "productType": "Medicine",
+      "batchNumber": "GAV-551H",
+      "rackLocation": "H1S04",
+      "price": 16.5,
+      "costPrice": 8.8,
+      "stock": 0,
+      "reorderLevel": 20,
+      "expiryDate": "2027-07-08",
+      "supplierId": "sup-3",
+      "supplierName": "Puntland Health Dist.",
+      "form": "Syrup",
+      "alternativeIds": [
+        "med-4",
+        "med-11"
+      ],
+      "accentTone": "amber",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-8",
+      "name": "Metformin",
+      "genericName": "Metformin HCl",
+      "dosage": "500mg",
+      "category": "Endocrine",
+      "productType": "Medicine",
+      "batchNumber": "MET-208K",
+      "rackLocation": "E1S02",
+      "price": 9,
+      "costPrice": 4.1,
+      "stock": 294,
+      "reorderLevel": 60,
+      "expiryDate": "2028-02-13",
+      "supplierId": "sup-2",
+      "supplierName": "Horn Africa Pharma",
+      "form": "Tablet",
+      "alternativeIds": [],
+      "accentTone": "slate",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-9",
+      "name": "Amlodipine",
+      "genericName": "Amlodipine Besylate",
+      "dosage": "5mg",
+      "category": "Cardiovascular",
+      "productType": "Medicine",
+      "batchNumber": "AML-662L",
+      "rackLocation": "E2S03",
+      "price": 14,
+      "costPrice": 6.5,
+      "stock": 14,
+      "reorderLevel": 30,
+      "expiryDate": "2027-07-28",
+      "supplierId": "sup-4",
+      "supplierName": "Jubba Medical Imports",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-10"
+      ],
+      "accentTone": "blue",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-10",
+      "name": "Valsartan",
+      "genericName": "Valsartan",
+      "dosage": "80mg",
+      "category": "Cardiovascular",
+      "productType": "Medicine",
+      "batchNumber": "VAL-774M",
+      "rackLocation": "E3S01",
+      "price": 22,
+      "costPrice": 11.2,
+      "stock": 108,
+      "reorderLevel": 25,
+      "expiryDate": "2027-12-30",
+      "supplierId": "sup-4",
+      "supplierName": "Jubba Medical Imports",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-9"
+      ],
+      "accentTone": "slate",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-11",
+      "name": "Lansoprazole",
+      "genericName": "Lansoprazole",
+      "dosage": "30mg",
+      "category": "Gastrointestinal",
+      "productType": "Medicine",
+      "batchNumber": "LAN-819N",
+      "rackLocation": "D1S02",
+      "price": 13.5,
+      "costPrice": 6.4,
+      "stock": 204,
+      "reorderLevel": 30,
+      "expiryDate": "2027-10-16",
+      "supplierId": "sup-3",
+      "supplierName": "Puntland Health Dist.",
+      "form": "Capsule",
+      "alternativeIds": [
+        "med-4"
+      ],
+      "accentTone": "emerald",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-12",
+      "name": "Salbutamol Inhaler",
+      "genericName": "Albuterol Sulfate",
+      "dosage": "100mcg",
+      "category": "Respiratory",
+      "productType": "Medicine",
+      "batchNumber": "SAL-309P",
+      "rackLocation": "F2S01",
+      "price": 24,
+      "costPrice": 12.6,
+      "stock": 86,
+      "reorderLevel": 20,
+      "expiryDate": "2027-06-28",
+      "supplierId": "sup-2",
+      "supplierName": "Horn Africa Pharma",
+      "form": "Inhaler",
+      "alternativeIds": [],
+      "accentTone": "blue",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-13",
+      "name": "Insulin Glargine",
+      "genericName": "Insulin Glargine",
+      "dosage": "100U/ml",
+      "category": "Endocrine",
+      "productType": "Medicine",
+      "batchNumber": "INS-044R",
+      "rackLocation": "COLD-01",
+      "price": 48,
+      "costPrice": 28,
+      "stock": 8,
+      "reorderLevel": 15,
+      "expiryDate": "2026-12-24",
+      "supplierId": "sup-4",
+      "supplierName": "Jubba Medical Imports",
+      "form": "Injection",
+      "alternativeIds": [],
+      "accentTone": "rose",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-14",
+      "name": "Loratadine",
+      "genericName": "Loratadine",
+      "dosage": "10mg",
+      "category": "Antihistamines",
+      "productType": "Medicine",
+      "batchNumber": "LOR-502S",
+      "rackLocation": "C2S02",
+      "price": 9.5,
+      "costPrice": 4.3,
+      "stock": 175,
+      "reorderLevel": 35,
+      "expiryDate": "2027-10-26",
+      "supplierId": "sup-1",
+      "supplierName": "Banadir Med Supply",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-3"
+      ],
+      "accentTone": "emerald",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-15",
+      "name": "Naproxen",
+      "genericName": "Naproxen Sodium",
+      "dosage": "250mg",
+      "category": "Analgesics",
+      "productType": "Medicine",
+      "batchNumber": "NAP-611T",
+      "rackLocation": "A3S04",
+      "price": 10.5,
+      "costPrice": 4.9,
+      "stock": 142,
+      "reorderLevel": 30,
+      "expiryDate": "2027-10-01",
+      "supplierId": "sup-1",
+      "supplierName": "Banadir Med Supply",
+      "form": "Tablet",
+      "alternativeIds": [
+        "med-1",
+        "med-6"
+      ],
+      "accentTone": "slate",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-16",
+      "name": "Digital Thermometer",
+      "genericName": "IR Clinical Thermometer",
+      "dosage": "1 Unit",
+      "category": "Diagnostics",
+      "productType": "Other",
+      "batchNumber": "THM-901V",
+      "rackLocation": "G1S01",
+      "price": 19,
+      "costPrice": 9.5,
+      "stock": 12,
+      "reorderLevel": 15,
+      "expiryDate": "2029-06-17",
+      "supplierId": "sup-3",
+      "supplierName": "Puntland Health Dist.",
+      "form": "Device",
+      "alternativeIds": [],
+      "accentTone": "slate",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-17",
+      "name": "Hydrocortisone Cream",
+      "genericName": "Hydrocortisone 1%",
+      "dosage": "30g",
+      "category": "Dermatology",
+      "productType": "Medicine",
+      "batchNumber": "HYD-118W",
+      "rackLocation": "F1S03",
+      "price": 12.5,
+      "costPrice": 5.8,
+      "stock": 64,
+      "reorderLevel": 20,
+      "expiryDate": "2027-08-07",
+      "supplierId": "sup-3",
+      "supplierName": "Puntland Health Dist.",
+      "form": "Ointment",
+      "alternativeIds": [],
+      "accentTone": "amber",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "med-18",
+      "name": "Pulse Oximeter",
+      "genericName": "Fingertip SpO2 Monitor",
+      "dosage": "1 Unit",
+      "category": "Diagnostics",
+      "productType": "Other",
+      "batchNumber": "POX-410Z",
+      "rackLocation": "G2S02",
+      "price": 32,
+      "costPrice": 16.5,
+      "stock": 39,
+      "reorderLevel": 10,
+      "expiryDate": "2029-09-25",
+      "supplierId": "sup-4",
+      "supplierName": "Jubba Medical Imports",
+      "form": "Device",
+      "alternativeIds": [],
+      "accentTone": "blue",
+      "updatedAt": "2026-12-30T11:16:05.289Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cus-1",
+      "patientId": "PID-5555",
+      "name": "Faysal Xuseen Maxamed",
+      "phone": "+252 61 520 5555",
+      "email": "faysal.xuseen@example.so",
+      "age": 26,
+      "gender": "M",
+      "membershipActive": true,
+      "totalSpent": 482.5,
+      "visits": 9,
+      "lastVisit": "2026-12-29",
+      "notes": "Mild penicillin sensitivity noted on file."
+    },
+    {
+      "id": "cus-2",
+      "patientId": "PID-5556",
+      "name": "Aamir Axmed Jaamac",
+      "phone": "+252 61 531 8821",
+      "email": "aamir.axmed@example.so",
+      "age": 41,
+      "gender": "M",
+      "membershipActive": true,
+      "totalSpent": 715,
+      "visits": 14,
+      "lastVisit": "2026-12-28",
+      "notes": "Monthly hypertension refill schedule."
+    },
+    {
+      "id": "cus-3",
+      "patientId": "PID-5557",
+      "name": "Cabdullaahi Warsame Cali",
+      "phone": "+252 63 449 3340",
+      "email": "cabdullaahi.w@example.so",
+      "age": 53,
+      "gender": "M",
+      "membershipActive": false,
+      "totalSpent": 312,
+      "visits": 6,
+      "lastVisit": "2026-12-26",
+      "notes": "Prefers generic equivalents when available."
+    },
+    {
+      "id": "cus-4",
+      "patientId": "PID-5558",
+      "name": "Nadiira Xasan Cumar",
+      "phone": "+252 61 602 7741",
+      "email": "nadiira.xasan@example.so",
+      "age": 34,
+      "gender": "F",
+      "membershipActive": true,
+      "totalSpent": 628,
+      "visits": 11,
+      "lastVisit": "2026-12-29",
+      "notes": "Annual allergy prescription."
+    },
+    {
+      "id": "cus-5",
+      "patientId": "PID-5559",
+      "name": "Kamaal Cabdi Yuusuf",
+      "phone": "+252 90 744 9012",
+      "email": "kamaal.cabdi@example.so",
+      "age": 48,
+      "gender": "M",
+      "membershipActive": false,
+      "totalSpent": 198.5,
+      "visits": 4,
+      "lastVisit": "2026-12-24",
+      "notes": "Post-OPD follow-up script."
+    },
+    {
+      "id": "cus-6",
+      "patientId": "PID-5560",
+      "name": "Xaliimo Maandeeq Faarax",
+      "phone": "+252 61 883 4510",
+      "email": "xaliimo.m@example.so",
+      "age": 29,
+      "gender": "F",
+      "membershipActive": true,
+      "totalSpent": 540,
+      "visits": 8,
+      "lastVisit": "2026-12-27",
+      "notes": "Asthma inhaler refill every 60 days."
+    },
+    {
+      "id": "cus-7",
+      "patientId": "PID-5561",
+      "name": "Walk-In Customer",
+      "phone": "N/A",
+      "email": "",
+      "age": 0,
+      "gender": "Other",
+      "membershipActive": false,
+      "totalSpent": 1295.5,
+      "visits": 39,
+      "lastVisit": "2026-12-30",
+      "notes": "General OTC counter transactions."
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "sup-1",
+      "name": "Banadir Med Supply",
+      "contactPerson": "Maxamed Cali Xasan",
+      "phone": "+252 61 511 4421",
+      "email": "orders@banadirmed.so",
+      "city": "Muqdisho",
+      "paymentTerms": "Net 30",
+      "activeOrders": 2,
+      "totalPurchased": 18420
+    },
+    {
+      "id": "sup-2",
+      "name": "Horn Africa Pharma",
+      "contactPerson": "Sahra Cabdullaahi Nuur",
+      "phone": "+252 63 442 1190",
+      "email": "supply@hornpharma.so",
+      "city": "Hargeysa",
+      "paymentTerms": "Net 15",
+      "activeOrders": 1,
+      "totalPurchased": 14250
+    },
+    {
+      "id": "sup-3",
+      "name": "Puntland Health Dist.",
+      "contactPerson": "Cabdiraxmaan Faarax Ciise",
+      "phone": "+252 90 778 7732",
+      "email": "accounts@puntlandhealth.so",
+      "city": "Garoowe",
+      "paymentTerms": "Net 45",
+      "activeOrders": 1,
+      "totalPurchased": 9840
+    },
+    {
+      "id": "sup-4",
+      "name": "Jubba Medical Imports",
+      "contactPerson": "Aamina Yuusuf Warsame",
+      "phone": "+252 61 791 2258",
+      "email": "logistics@jubbamed.so",
+      "city": "Kismaayo",
+      "paymentTerms": "Due on Receipt",
+      "activeOrders": 0,
+      "totalPurchased": 6390
+    }
+  ],
+  "sales": [
+    {
+      "id": "sale-6988c994",
+      "invoiceNumber": "INV-01026",
+      "customerId": "cus-7",
+      "customerName": "Walk-In Customer",
+      "patientId": "PID-5561",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 1,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 5.5
+        }
+      ],
+      "subtotal": 5.5,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 5.5,
+      "receivedAmount": 5.5,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-30T11:35:59.913Z"
+    },
+    {
+      "id": "sale-1",
+      "invoiceNumber": "INV-01001",
+      "customerId": "cus-1",
+      "customerName": "Faysal Xuseen Maxamed",
+      "patientId": "PID-5555",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 6,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 33
+        },
+        {
+          "medicineId": "med-4",
+          "name": "Omeprazole",
+          "dosage": "20mg",
+          "quantity": 2,
+          "unitPrice": 11,
+          "costPrice": 5.1,
+          "lineTotal": 22
+        }
+      ],
+      "subtotal": 55,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 55,
+      "receivedAmount": 55,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-03T09:00:00.000Z"
+    },
+    {
+      "id": "sale-2",
+      "invoiceNumber": "INV-01002",
+      "customerId": "cus-2",
+      "customerName": "Aamir Axmed Jaamac",
+      "patientId": "PID-5556",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-2",
+          "name": "Amoxicillin",
+          "dosage": "250mg",
+          "quantity": 4,
+          "unitPrice": 12,
+          "costPrice": 6.2,
+          "lineTotal": 48
+        },
+        {
+          "medicineId": "med-3",
+          "name": "Cetirizine",
+          "dosage": "10mg",
+          "quantity": 3,
+          "unitPrice": 8.5,
+          "costPrice": 3.9,
+          "lineTotal": 25.5
+        }
+      ],
+      "subtotal": 73.5,
+      "discountPercent": 5,
+      "discountAmount": 3.67,
+      "taxAmount": 0,
+      "total": 69.83,
+      "receivedAmount": 69.83,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-05T10:17:00.000Z"
+    },
+    {
+      "id": "sale-3",
+      "invoiceNumber": "INV-01003",
+      "customerId": "cus-3",
+      "customerName": "Cabdullaahi Warsame Cali",
+      "patientId": "PID-5557",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-8",
+          "name": "Metformin",
+          "dosage": "500mg",
+          "quantity": 5,
+          "unitPrice": 9,
+          "costPrice": 4.1,
+          "lineTotal": 45
+        },
+        {
+          "medicineId": "med-10",
+          "name": "Valsartan",
+          "dosage": "80mg",
+          "quantity": 3,
+          "unitPrice": 22,
+          "costPrice": 11.2,
+          "lineTotal": 66
+        }
+      ],
+      "subtotal": 111,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 111,
+      "receivedAmount": 111,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-07T11:34:00.000Z"
+    },
+    {
+      "id": "sale-4",
+      "invoiceNumber": "INV-01004",
+      "customerId": "cus-6",
+      "customerName": "Xaliimo Maandeeq Faarax",
+      "patientId": "PID-5560",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-12",
+          "name": "Salbutamol Inhaler",
+          "dosage": "100mcg",
+          "quantity": 3,
+          "unitPrice": 24,
+          "costPrice": 12.6,
+          "lineTotal": 72
+        },
+        {
+          "medicineId": "med-14",
+          "name": "Loratadine",
+          "dosage": "10mg",
+          "quantity": 4,
+          "unitPrice": 9.5,
+          "costPrice": 4.3,
+          "lineTotal": 38
+        }
+      ],
+      "subtotal": 110,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 110,
+      "receivedAmount": 110,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-09T12:51:00.000Z"
+    },
+    {
+      "id": "sale-5",
+      "invoiceNumber": "INV-01005",
+      "customerId": "cus-7",
+      "customerName": "Walk-In Customer",
+      "patientId": "PID-5561",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 12,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 66
+        },
+        {
+          "medicineId": "med-5",
+          "name": "Azithromycin",
+          "dosage": "500mg",
+          "quantity": 4,
+          "unitPrice": 18,
+          "costPrice": 9.4,
+          "lineTotal": 72
+        }
+      ],
+      "subtotal": 138,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 138,
+      "receivedAmount": 138,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-11T13:08:00.000Z"
+    },
+    {
+      "id": "sale-6",
+      "invoiceNumber": "INV-01006",
+      "customerId": "cus-4",
+      "customerName": "Nadiira Xasan Cumar",
+      "patientId": "PID-5558",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-4",
+          "name": "Omeprazole",
+          "dosage": "20mg",
+          "quantity": 6,
+          "unitPrice": 11,
+          "costPrice": 5.1,
+          "lineTotal": 66
+        },
+        {
+          "medicineId": "med-11",
+          "name": "Lansoprazole",
+          "dosage": "30mg",
+          "quantity": 3,
+          "unitPrice": 13.5,
+          "costPrice": 6.4,
+          "lineTotal": 40.5
+        }
+      ],
+      "subtotal": 106.5,
+      "discountPercent": 5,
+      "discountAmount": 5.33,
+      "taxAmount": 0,
+      "total": 101.17,
+      "receivedAmount": 101.17,
+      "dueAmount": 0,
+      "paymentMethod": "Code",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-12T14:25:00.000Z"
+    },
+    {
+      "id": "sale-7",
+      "invoiceNumber": "INV-01007",
+      "customerId": "cus-2",
+      "customerName": "Aamir Axmed Jaamac",
+      "patientId": "PID-5556",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-10",
+          "name": "Valsartan",
+          "dosage": "80mg",
+          "quantity": 4,
+          "unitPrice": 22,
+          "costPrice": 11.2,
+          "lineTotal": 88
+        },
+        {
+          "medicineId": "med-9",
+          "name": "Amlodipine",
+          "dosage": "5mg",
+          "quantity": 2,
+          "unitPrice": 14,
+          "costPrice": 6.5,
+          "lineTotal": 28
+        }
+      ],
+      "subtotal": 116,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 116,
+      "receivedAmount": 0,
+      "dueAmount": 116,
+      "paymentMethod": "Card",
+      "paymentStatus": "Overdue",
+      "createdAt": "2026-12-14T15:42:00.000Z"
+    },
+    {
+      "id": "sale-8",
+      "invoiceNumber": "INV-01008",
+      "customerId": "cus-5",
+      "customerName": "Kamaal Cabdi Yuusuf",
+      "patientId": "PID-5559",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-2",
+          "name": "Amoxicillin",
+          "dosage": "250mg",
+          "quantity": 5,
+          "unitPrice": 12,
+          "costPrice": 6.2,
+          "lineTotal": 60
+        },
+        {
+          "medicineId": "med-15",
+          "name": "Naproxen",
+          "dosage": "250mg",
+          "quantity": 4,
+          "unitPrice": 10.5,
+          "costPrice": 4.9,
+          "lineTotal": 42
+        }
+      ],
+      "subtotal": 102,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 102,
+      "receivedAmount": 102,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-15T16:59:00.000Z"
+    },
+    {
+      "id": "sale-9",
+      "invoiceNumber": "INV-01009",
+      "customerId": "cus-7",
+      "customerName": "Walk-In Customer",
+      "patientId": "PID-5561",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-18",
+          "name": "Pulse Oximeter",
+          "dosage": "1 Unit",
+          "quantity": 2,
+          "unitPrice": 32,
+          "costPrice": 16.5,
+          "lineTotal": 64
+        },
+        {
+          "medicineId": "med-16",
+          "name": "Digital Thermometer",
+          "dosage": "1 Unit",
+          "quantity": 2,
+          "unitPrice": 19,
+          "costPrice": 9.5,
+          "lineTotal": 38
+        }
+      ],
+      "subtotal": 102,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 102,
+      "receivedAmount": 102,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-16T17:16:00.000Z"
+    },
+    {
+      "id": "sale-10",
+      "invoiceNumber": "INV-01010",
+      "customerId": "cus-4",
+      "customerName": "Nadiira Xasan Cumar",
+      "patientId": "PID-5558",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 10,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 55
+        },
+        {
+          "medicineId": "med-3",
+          "name": "Cetirizine",
+          "dosage": "10mg",
+          "quantity": 6,
+          "unitPrice": 8.5,
+          "costPrice": 3.9,
+          "lineTotal": 51
+        },
+        {
+          "medicineId": "med-14",
+          "name": "Loratadine",
+          "dosage": "10mg",
+          "quantity": 3,
+          "unitPrice": 9.5,
+          "costPrice": 4.3,
+          "lineTotal": 28.5
+        }
+      ],
+      "subtotal": 134.5,
+      "discountPercent": 5,
+      "discountAmount": 6.72,
+      "taxAmount": 0,
+      "total": 127.78,
+      "receivedAmount": 127.78,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-18T18:33:00.000Z"
+    },
+    {
+      "id": "sale-11",
+      "invoiceNumber": "INV-01011",
+      "customerId": "cus-6",
+      "customerName": "Xaliimo Maandeeq Faarax",
+      "patientId": "PID-5560",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-12",
+          "name": "Salbutamol Inhaler",
+          "dosage": "100mcg",
+          "quantity": 4,
+          "unitPrice": 24,
+          "costPrice": 12.6,
+          "lineTotal": 96
+        },
+        {
+          "medicineId": "med-4",
+          "name": "Omeprazole",
+          "dosage": "20mg",
+          "quantity": 4,
+          "unitPrice": 11,
+          "costPrice": 5.1,
+          "lineTotal": 44
+        }
+      ],
+      "subtotal": 140,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 140,
+      "receivedAmount": 56,
+      "dueAmount": 84,
+      "paymentMethod": "Code",
+      "paymentStatus": "Pending",
+      "createdAt": "2026-12-19T09:50:00.000Z"
+    },
+    {
+      "id": "sale-12",
+      "invoiceNumber": "INV-01012",
+      "customerId": "cus-1",
+      "customerName": "Faysal Xuseen Maxamed",
+      "patientId": "PID-5555",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-5",
+          "name": "Azithromycin",
+          "dosage": "500mg",
+          "quantity": 5,
+          "unitPrice": 18,
+          "costPrice": 9.4,
+          "lineTotal": 90
+        },
+        {
+          "medicineId": "med-2",
+          "name": "Amoxicillin",
+          "dosage": "250mg",
+          "quantity": 3,
+          "unitPrice": 12,
+          "costPrice": 6.2,
+          "lineTotal": 36
+        }
+      ],
+      "subtotal": 126,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 126,
+      "receivedAmount": 126,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-20T10:07:00.000Z"
+    },
+    {
+      "id": "sale-13",
+      "invoiceNumber": "INV-01013",
+      "customerId": "cus-3",
+      "customerName": "Cabdullaahi Warsame Cali",
+      "patientId": "PID-5557",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-8",
+          "name": "Metformin",
+          "dosage": "500mg",
+          "quantity": 6,
+          "unitPrice": 9,
+          "costPrice": 4.1,
+          "lineTotal": 54
+        },
+        {
+          "medicineId": "med-10",
+          "name": "Valsartan",
+          "dosage": "80mg",
+          "quantity": 2,
+          "unitPrice": 22,
+          "costPrice": 11.2,
+          "lineTotal": 44
+        }
+      ],
+      "subtotal": 98,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 98,
+      "receivedAmount": 98,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-21T11:24:00.000Z"
+    },
+    {
+      "id": "sale-14",
+      "invoiceNumber": "INV-01014",
+      "customerId": "cus-7",
+      "customerName": "Walk-In Customer",
+      "patientId": "PID-5561",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-17",
+          "name": "Hydrocortisone Cream",
+          "dosage": "30g",
+          "quantity": 5,
+          "unitPrice": 12.5,
+          "costPrice": 5.8,
+          "lineTotal": 62.5
+        },
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 8,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 44
+        }
+      ],
+      "subtotal": 106.5,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 106.5,
+      "receivedAmount": 106.5,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-22T12:41:00.000Z"
+    },
+    {
+      "id": "sale-15",
+      "invoiceNumber": "INV-01015",
+      "customerId": "cus-2",
+      "customerName": "Aamir Axmed Jaamac",
+      "patientId": "PID-5556",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-11",
+          "name": "Lansoprazole",
+          "dosage": "30mg",
+          "quantity": 5,
+          "unitPrice": 13.5,
+          "costPrice": 6.4,
+          "lineTotal": 67.5
+        },
+        {
+          "medicineId": "med-4",
+          "name": "Omeprazole",
+          "dosage": "20mg",
+          "quantity": 5,
+          "unitPrice": 11,
+          "costPrice": 5.1,
+          "lineTotal": 55
+        }
+      ],
+      "subtotal": 122.5,
+      "discountPercent": 5,
+      "discountAmount": 6.13,
+      "taxAmount": 0,
+      "total": 116.37,
+      "receivedAmount": 116.37,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-23T13:58:00.000Z"
+    },
+    {
+      "id": "sale-16",
+      "invoiceNumber": "INV-01016",
+      "customerId": "cus-5",
+      "customerName": "Kamaal Cabdi Yuusuf",
+      "patientId": "PID-5559",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-18",
+          "name": "Pulse Oximeter",
+          "dosage": "1 Unit",
+          "quantity": 3,
+          "unitPrice": 32,
+          "costPrice": 16.5,
+          "lineTotal": 96
+        },
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 10,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 55
+        }
+      ],
+      "subtotal": 151,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 151,
+      "receivedAmount": 60.4,
+      "dueAmount": 90.6,
+      "paymentMethod": "Code",
+      "paymentStatus": "Pending",
+      "createdAt": "2026-12-24T14:15:00.000Z"
+    },
+    {
+      "id": "sale-17",
+      "invoiceNumber": "INV-01017",
+      "customerId": "cus-4",
+      "customerName": "Nadiira Xasan Cumar",
+      "patientId": "PID-5558",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-2",
+          "name": "Amoxicillin",
+          "dosage": "250mg",
+          "quantity": 8,
+          "unitPrice": 12,
+          "costPrice": 6.2,
+          "lineTotal": 96
+        },
+        {
+          "medicineId": "med-5",
+          "name": "Azithromycin",
+          "dosage": "500mg",
+          "quantity": 3,
+          "unitPrice": 18,
+          "costPrice": 9.4,
+          "lineTotal": 54
+        }
+      ],
+      "subtotal": 150,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 150,
+      "receivedAmount": 150,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-25T15:32:00.000Z"
+    },
+    {
+      "id": "sale-18",
+      "invoiceNumber": "INV-01018",
+      "customerId": "cus-6",
+      "customerName": "Xaliimo Maandeeq Faarax",
+      "patientId": "PID-5560",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-12",
+          "name": "Salbutamol Inhaler",
+          "dosage": "100mcg",
+          "quantity": 5,
+          "unitPrice": 24,
+          "costPrice": 12.6,
+          "lineTotal": 120
+        },
+        {
+          "medicineId": "med-14",
+          "name": "Loratadine",
+          "dosage": "10mg",
+          "quantity": 6,
+          "unitPrice": 9.5,
+          "costPrice": 4.3,
+          "lineTotal": 57
+        }
+      ],
+      "subtotal": 177,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 177,
+      "receivedAmount": 177,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-26T16:49:00.000Z"
+    },
+    {
+      "id": "sale-19",
+      "invoiceNumber": "INV-01019",
+      "customerId": "cus-2",
+      "customerName": "Aamir Axmed Jaamac",
+      "patientId": "PID-5556",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-10",
+          "name": "Valsartan",
+          "dosage": "80mg",
+          "quantity": 5,
+          "unitPrice": 22,
+          "costPrice": 11.2,
+          "lineTotal": 110
+        },
+        {
+          "medicineId": "med-8",
+          "name": "Metformin",
+          "dosage": "500mg",
+          "quantity": 4,
+          "unitPrice": 9,
+          "costPrice": 4.1,
+          "lineTotal": 36
+        },
+        {
+          "medicineId": "med-4",
+          "name": "Omeprazole",
+          "dosage": "20mg",
+          "quantity": 3,
+          "unitPrice": 11,
+          "costPrice": 5.1,
+          "lineTotal": 33
+        }
+      ],
+      "subtotal": 179,
+      "discountPercent": 5,
+      "discountAmount": 8.95,
+      "taxAmount": 0,
+      "total": 170.05,
+      "receivedAmount": 170.05,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-27T17:06:00.000Z"
+    },
+    {
+      "id": "sale-20",
+      "invoiceNumber": "INV-01020",
+      "customerId": "cus-7",
+      "customerName": "Walk-In Customer",
+      "patientId": "PID-5561",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 14,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 77
+        },
+        {
+          "medicineId": "med-15",
+          "name": "Naproxen",
+          "dosage": "250mg",
+          "quantity": 6,
+          "unitPrice": 10.5,
+          "costPrice": 4.9,
+          "lineTotal": 63
+        }
+      ],
+      "subtotal": 140,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 140,
+      "receivedAmount": 140,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-28T18:23:00.000Z"
+    },
+    {
+      "id": "sale-21",
+      "invoiceNumber": "INV-01021",
+      "customerId": "cus-1",
+      "customerName": "Faysal Xuseen Maxamed",
+      "patientId": "PID-5555",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-3",
+          "name": "Cetirizine",
+          "dosage": "10mg",
+          "quantity": 8,
+          "unitPrice": 8.5,
+          "costPrice": 3.9,
+          "lineTotal": 68
+        },
+        {
+          "medicineId": "med-2",
+          "name": "Amoxicillin",
+          "dosage": "250mg",
+          "quantity": 4,
+          "unitPrice": 12,
+          "costPrice": 6.2,
+          "lineTotal": 48
+        }
+      ],
+      "subtotal": 116,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 116,
+      "receivedAmount": 0,
+      "dueAmount": 116,
+      "paymentMethod": "Code",
+      "paymentStatus": "Overdue",
+      "createdAt": "2026-12-28T09:40:00.000Z"
+    },
+    {
+      "id": "sale-22",
+      "invoiceNumber": "INV-01022",
+      "customerId": "cus-4",
+      "customerName": "Nadiira Xasan Cumar",
+      "patientId": "PID-5558",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-5",
+          "name": "Azithromycin",
+          "dosage": "500mg",
+          "quantity": 6,
+          "unitPrice": 18,
+          "costPrice": 9.4,
+          "lineTotal": 108
+        },
+        {
+          "medicineId": "med-4",
+          "name": "Omeprazole",
+          "dosage": "20mg",
+          "quantity": 6,
+          "unitPrice": 11,
+          "costPrice": 5.1,
+          "lineTotal": 66
+        }
+      ],
+      "subtotal": 174,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 174,
+      "receivedAmount": 174,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-29T10:57:00.000Z"
+    },
+    {
+      "id": "sale-23",
+      "invoiceNumber": "INV-01023",
+      "customerId": "cus-3",
+      "customerName": "Cabdullaahi Warsame Cali",
+      "patientId": "PID-5557",
+      "cashierId": "usr-3",
+      "cashierName": "Layla Cabdi Cilmi",
+      "counter": "Express Pickup",
+      "items": [
+        {
+          "medicineId": "med-18",
+          "name": "Pulse Oximeter",
+          "dosage": "1 Unit",
+          "quantity": 2,
+          "unitPrice": 32,
+          "costPrice": 16.5,
+          "lineTotal": 64
+        },
+        {
+          "medicineId": "med-12",
+          "name": "Salbutamol Inhaler",
+          "dosage": "100mcg",
+          "quantity": 3,
+          "unitPrice": 24,
+          "costPrice": 12.6,
+          "lineTotal": 72
+        },
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 6,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 33
+        }
+      ],
+      "subtotal": 169,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 169,
+      "receivedAmount": 67.6,
+      "dueAmount": 101.4,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Pending",
+      "createdAt": "2026-12-29T11:14:00.000Z"
+    },
+    {
+      "id": "sale-24",
+      "invoiceNumber": "INV-01024",
+      "customerId": "cus-1",
+      "customerName": "Faysal Xuseen Maxamed",
+      "patientId": "PID-5555",
+      "cashierId": "usr-1",
+      "cashierName": "Dr. Xaliimo Warsame",
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "items": [
+        {
+          "medicineId": "med-1",
+          "name": "Paracetamol",
+          "dosage": "500mg",
+          "quantity": 12,
+          "unitPrice": 5.5,
+          "costPrice": 2.6,
+          "lineTotal": 66
+        },
+        {
+          "medicineId": "med-4",
+          "name": "Omeprazole",
+          "dosage": "20mg",
+          "quantity": 8,
+          "unitPrice": 11,
+          "costPrice": 5.1,
+          "lineTotal": 88
+        },
+        {
+          "medicineId": "med-2",
+          "name": "Amoxicillin",
+          "dosage": "250mg",
+          "quantity": 4,
+          "unitPrice": 12,
+          "costPrice": 6.2,
+          "lineTotal": 48
+        }
+      ],
+      "subtotal": 202,
+      "discountPercent": 0,
+      "discountAmount": 0,
+      "taxAmount": 0,
+      "total": 202,
+      "receivedAmount": 202,
+      "dueAmount": 0,
+      "paymentMethod": "Card",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-30T12:31:00.000Z"
+    },
+    {
+      "id": "sale-25",
+      "invoiceNumber": "INV-01025",
+      "customerId": "cus-6",
+      "customerName": "Xaliimo Maandeeq Faarax",
+      "patientId": "PID-5560",
+      "cashierId": "usr-2",
+      "cashierName": "Cabdirashiid Maxamuud",
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "items": [
+        {
+          "medicineId": "med-10",
+          "name": "Valsartan",
+          "dosage": "80mg",
+          "quantity": 4,
+          "unitPrice": 22,
+          "costPrice": 11.2,
+          "lineTotal": 88
+        },
+        {
+          "medicineId": "med-11",
+          "name": "Lansoprazole",
+          "dosage": "30mg",
+          "quantity": 5,
+          "unitPrice": 13.5,
+          "costPrice": 6.4,
+          "lineTotal": 67.5
+        }
+      ],
+      "subtotal": 155.5,
+      "discountPercent": 5,
+      "discountAmount": 7.78,
+      "taxAmount": 0,
+      "total": 147.72,
+      "receivedAmount": 147.72,
+      "dueAmount": 0,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Received",
+      "createdAt": "2026-12-30T13:48:00.000Z"
+    }
+  ],
+  "purchases": [
+    {
+      "id": "pur-1",
+      "orderNumber": "PUR-00104",
+      "supplierId": "sup-1",
+      "supplierName": "Banadir Med Supply",
+      "items": [
+        {
+          "medicineId": "med-6",
+          "name": "Ibuprofen 400mg",
+          "quantity": 120,
+          "unitCost": 3.1,
+          "lineTotal": 372
+        },
+        {
+          "medicineId": "med-3",
+          "name": "Cetirizine 10mg",
+          "quantity": 80,
+          "unitCost": 3.9,
+          "lineTotal": 312
+        }
+      ],
+      "totalCost": 684,
+      "status": "Ordered",
+      "orderedDate": "2026-12-27",
+      "expectedDate": "2027-01-01"
+    },
+    {
+      "id": "pur-2",
+      "orderNumber": "PUR-00103",
+      "supplierId": "sup-3",
+      "supplierName": "Puntland Health Dist.",
+      "items": [
+        {
+          "medicineId": "med-7",
+          "name": "Gavisol Liquid 200ml",
+          "quantity": 50,
+          "unitCost": 8.8,
+          "lineTotal": 440
+        },
+        {
+          "medicineId": "med-16",
+          "name": "Digital Thermometer",
+          "quantity": 30,
+          "unitCost": 9.5,
+          "lineTotal": 285
+        }
+      ],
+      "totalCost": 725,
+      "status": "Ordered",
+      "orderedDate": "2026-12-28",
+      "expectedDate": "2027-01-03"
+    },
+    {
+      "id": "pur-3",
+      "orderNumber": "PUR-00102",
+      "supplierId": "sup-2",
+      "supplierName": "Horn Africa Pharma",
+      "items": [
+        {
+          "medicineId": "med-2",
+          "name": "Amoxicillin 250mg",
+          "quantity": 150,
+          "unitCost": 6.2,
+          "lineTotal": 930
+        },
+        {
+          "medicineId": "med-5",
+          "name": "Azithromycin 500mg",
+          "quantity": 60,
+          "unitCost": 9.4,
+          "lineTotal": 564
+        }
+      ],
+      "totalCost": 1494,
+      "status": "Received",
+      "orderedDate": "2026-12-18",
+      "expectedDate": "2026-12-23",
+      "receivedDate": "2026-12-23"
+    },
+    {
+      "id": "pur-4",
+      "orderNumber": "PUR-00101",
+      "supplierId": "sup-4",
+      "supplierName": "Jubba Medical Imports",
+      "items": [
+        {
+          "medicineId": "med-10",
+          "name": "Valsartan 80mg",
+          "quantity": 80,
+          "unitCost": 11.2,
+          "lineTotal": 896
+        },
+        {
+          "medicineId": "med-18",
+          "name": "Pulse Oximeter",
+          "quantity": 20,
+          "unitCost": 16.5,
+          "lineTotal": 330
+        }
+      ],
+      "totalCost": 1226,
+      "status": "Received",
+      "orderedDate": "2026-12-12",
+      "expectedDate": "2026-12-16",
+      "receivedDate": "2026-12-16"
+    }
+  ],
+  "queue": [
+    {
+      "id": "q-1",
+      "customerId": "cus-1",
+      "customerName": "Faysal Xuseen Maxamed",
+      "patientId": "PID-5555",
+      "age": 26,
+      "gender": "M",
+      "phone": "+252 61 520 5555",
+      "membershipActive": true,
+      "department": "OPD",
+      "medicineIds": [
+        {
+          "medicineId": "med-1",
+          "quantity": 2
+        },
+        {
+          "medicineId": "med-4",
+          "quantity": 3
+        },
+        {
+          "medicineId": "med-7",
+          "quantity": 1
+        },
+        {
+          "medicineId": "med-3",
+          "quantity": 2
+        }
+      ],
+      "createdAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "q-2",
+      "customerId": "cus-2",
+      "customerName": "Aamir Axmed Jaamac",
+      "patientId": "PID-5556",
+      "age": 41,
+      "gender": "M",
+      "phone": "+252 61 531 8821",
+      "membershipActive": true,
+      "department": "OPD",
+      "medicineIds": [
+        {
+          "medicineId": "med-9",
+          "quantity": 2
+        },
+        {
+          "medicineId": "med-8",
+          "quantity": 4
+        }
+      ],
+      "createdAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "q-3",
+      "customerId": "cus-3",
+      "customerName": "Cabdullaahi Warsame Cali",
+      "patientId": "PID-5557",
+      "age": 53,
+      "gender": "M",
+      "phone": "+252 63 449 3340",
+      "membershipActive": false,
+      "department": "IPD",
+      "medicineIds": [
+        {
+          "medicineId": "med-2",
+          "quantity": 2
+        },
+        {
+          "medicineId": "med-11",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "q-4",
+      "customerId": "cus-4",
+      "customerName": "Nadiira Xasan Cumar",
+      "patientId": "PID-5558",
+      "age": 34,
+      "gender": "F",
+      "phone": "+252 61 602 7741",
+      "membershipActive": true,
+      "department": "OT",
+      "medicineIds": [
+        {
+          "medicineId": "med-14",
+          "quantity": 2
+        },
+        {
+          "medicineId": "med-17",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-30T11:16:05.289Z"
+    },
+    {
+      "id": "q-5",
+      "customerId": "cus-5",
+      "customerName": "Kamaal Cabdi Yuusuf",
+      "patientId": "PID-5559",
+      "age": 48,
+      "gender": "M",
+      "phone": "+252 90 744 9012",
+      "membershipActive": false,
+      "department": "OPD",
+      "medicineIds": [
+        {
+          "medicineId": "med-5",
+          "quantity": 1
+        },
+        {
+          "medicineId": "med-15",
+          "quantity": 2
+        }
+      ],
+      "createdAt": "2026-12-30T11:16:05.289Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-1",
+      "name": "Dr. Xaliimo Warsame",
+      "email": "halima@pharmacare.so",
+      "role": "Super Admin",
+      "active": true,
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "lastActive": "2026-12-30T11:50:52.117Z",
+      "passwordHash": "35bae82ba7186e0d32c2a4be1f5ca8d8:72a7ac7b2b10a0bdae43acc856a57d83d8d2a431bf060998b357b3a9c5c8221e355b2cc48b233661f52774a4a761b31a86df368c2fe06b3c62178d50f973d339"
+    },
+    {
+      "id": "usr-2",
+      "name": "Cabdirashiid Maxamuud",
+      "email": "abdirashid@pharmacare.so",
+      "role": "Pharmacist",
+      "active": true,
+      "counter": "Pharmacy Counter 2 (Hamar Weyne)",
+      "lastActive": "2026-12-30T11:16:05.289Z",
+      "passwordHash": ""
+    },
+    {
+      "id": "usr-3",
+      "name": "Layla Cabdi Cilmi",
+      "email": "layla@pharmacare.so",
+      "role": "Cashier",
+      "active": true,
+      "counter": "Express Pickup",
+      "lastActive": "2026-12-29T11:16:05.289Z",
+      "passwordHash": ""
+    },
+    {
+      "id": "usr-4",
+      "name": "Daahir Axmed Mire",
+      "email": "daahir@pharmacare.so",
+      "role": "Inventory Manager",
+      "active": true,
+      "counter": "Pharmacy Counter 1 (Hodan)",
+      "lastActive": "2026-12-28T11:16:05.289Z",
+      "passwordHash": ""
+    }
+  ],
+  "settings": {
+    "pharmacyName": "PharmaCare Mogadishu",
+    "address": "Wadada Maka Al-Mukarama, Hodan, Muqdisho, Soomaaliya",
+    "phone": "+252 61 520 4890",
+    "email": "info@pharmacare.so",
+    "currencySymbol": "$",
+    "taxRatePercent": 0,
+    "defaultLowStockThreshold": 25,
+    "expiryWarningDays": 90,
+    "counters": [
+      "Pharmacy Counter 1 (Hodan)",
+      "Pharmacy Counter 2 (Hamar Weyne)",
+      "Express Pickup"
+    ],
+    "receiptFooter": "Waad ku mahadsan tahay kalsoonidaada — PharmaCare Mogadishu."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PharmaCare",
+  "description": "MERN stack pharmacy management system with executive dashboard, point of sale checkout, inventory and expiry tracking, purchase orders, directories, and sales and payment reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
